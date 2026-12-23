@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Create Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('admin')}"></div>
+
+<main class="container">
+    <a class="back-link" th:href="@{/admin}">← Back to Admin</a>
+
+    <div class="form-card">
+        <p class="eyebrow">Admin console</p>
+        <h2>Create new category</h2>
+
+        <div class="error-box" th:if="${error}" th:text="${error}">Error message</div>
+
+        <form action="/admin/categories" method="post">
+            <div class="form-item">
+                <label for="name">Category name</label>
+                <input type="text" id="name" name="name" placeholder="Category name" required>
+            </div>
+            <div class="form-actions">
+                <a class="btn btn-outline" th:href="@{/admin}">Cancel</a>
+                <button class="btn" type="submit">Create category</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Manage Accounts</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('admin')}"></div>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">Administration</p>
+        <h1>Manage accounts</h1>
+        <p>View registered users and administrators, or remove an account.</p>
+        <div class="btn-row" style="margin-bottom:0;">
+            <a class="btn btn-outline" th:href="@{/admin}">Back to Admin</a>
+            <a class="btn" th:href="@{/admin/register}">+ Add Admin</a>
+        </div>
+    </section>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="account : ${accounts}">
+                <td th:text="${account.username}">Username</td>
+                <td>
+                    <span class="badge" th:text="${account.role}">Role</span>
+                </td>
+                <td class="action-links">
+                    <a class="delete" th:href="@{/admin/users/{id}/delete(id=${account.id})}">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

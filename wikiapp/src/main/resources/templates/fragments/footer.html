@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Footer fragment</title>
+</head>
+<body>
+
+<!--
+    Shared footer fragment. The web master name appears on every page.
+    Usage: <div th:replace="~{fragments/footer :: footer}"></div>
+-->
+<footer th:fragment="footer">
+    <div class="footer">
+        <p>BIT Wiki — Object Oriented Programming Wiki Application</p>
+        <p>Web master: <strong>Liyuqing</strong> (Student ID: S1580487)</p>
+    </div>
+</footer>
+
+</body>
+</html>

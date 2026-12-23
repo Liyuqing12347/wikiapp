@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Articles</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/validation.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('articles')}"></div>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">The knowledge library</p>
+        <h1>All articles</h1>
+        <p>Browse articles and follow a category to explore related topics.</p>
+    </section>
+
+    <!-- Client-side keyword filter (JavaScript validation/assistance) -->
+    <div class="search-bar">
+        <div>
+            <strong>Find something to learn</strong>
+            <div style="color:#64748b; font-size:13px;">Search article titles, content, and categories.</div>
+        </div>
+        <input type="text" id="articleSearch" placeholder="Try a topic or keyword">
+    </div>
+
+    <!-- Category filter chips -->
+    <div class="chips">
+        <a class="chip" th:classappend="${activeCategory == null} ? 'active' : ''" th:href="@{/articles}">All</a>
+        <a class="chip" th:each="c : ${categories}"
+           th:classappend="${activeCategory == c.id} ? 'active' : ''"
+           th:href="@{/articles(category=${c.id})}"
+           th:text="${c.name}">Category</a>
+    </div>
+
+    <div class="article-list">
+        <div class="article-row" th:each="article : ${articles}">
+            <div class="row-top">
+                <span class="badge" th:text="${article.category != null} ? ${article.category.name} : 'Uncategorised'">Category</span>
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read article →</a>
+            </div>
+            <h3 th:text="${article.title}">Article title</h3>
+            <p th:text="${#strings.abbreviate(article.content, 150)}">Preview...</p>
+        </div>
+
+        <div class="article-row" th:if="${#lists.isEmpty(articles)}">
+            <p>No articles found in this category yet.</p>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/validation.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('register')}"></div>
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="logo-icon">W</div>
+        <h2>Create your account</h2>
+        <p class="sub-title">Join the BIT Wiki community</p>
+
+        <div class="error-box" th:if="${error}" th:text="${error}">Error message</div>
+
+        <form class="password-match-form" action="/register" method="post">
+            <div class="form-item">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-item">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="password" placeholder="Password" required>
+            </div>
+            <div class="form-item">
+                <label for="regConfirm">Confirm password</label>
+                <input type="password" id="regConfirm" name="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <button class="btn" type="submit" style="width:100%;">Create account</button>
+        </form>
+
+        <p class="form-hint">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

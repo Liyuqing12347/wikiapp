@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('categories')}"></div>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">Explore by topic</p>
+        <h1>Categories</h1>
+        <p>Choose a category to see all of its articles.</p>
+    </section>
+
+    <div class="card-grid">
+        <div class="card" th:each="c : ${categories}">
+            <span class="badge">↗</span>
+            <h3 th:text="${c.name}">Category name</h3>
+            <p>Browse articles</p>
+            <a class="read-more" th:href="@{/categories/{id}(id=${c.id})}">Browse articles →</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

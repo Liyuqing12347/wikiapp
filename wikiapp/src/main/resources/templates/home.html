@@ -3,85 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wiki - Home</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        body {
-            width: 100vw;
-            height: 100vh;
-            background: linear-gradient(135deg, #6388f5, #7b42d8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        /* 背景装饰大圆，和样图一致 */
-        body::before, body::after {
-            content: '';
-            position: fixed;
-            border-radius: 50%;
-            background: #fff;
-            opacity: 0.15;
-            pointer-events: none;
-        }
-        body::before {
-            width: 300px;
-            height: 300px;
-            top: -100px;
-            left: -100px;
-        }
-        body::after {
-            width: 260px;
-            height: 260px;
-            bottom: -90px;
-            right: -90px;
-        }
-        .home-card {
-            background: #ffffff;
-            width: 420px;
-            padding: 40px 35px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-            position: relative;
-            z-index: 1;
-        }
-        h2 {
-            font-size: 24px;
-            color: #2d3748;
-            margin-bottom: 10px;
-        }
-        .tip-text {
-            color: #718096;
-            font-size: 14px;
-            margin-bottom: 26px;
-        }
-        .logout-btn {
-            display: inline-block;
-            padding: 11px 32px;
-            border-radius: 8px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-        }
-        .logout-btn:hover {
-            transform: translateY(-1px);
-        }
-    </style>
+    <title>BIT Wiki - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/validation.js}" defer></script>
 </head>
 <body>
-    <div class="home-card">
-        <h2>&#127881; Welcome, <span th:text="${username}">admin</span>!</h2>
-        <p class="tip-text">You have successfully logged into <strong>Wiki</strong>.</p>
-        <a href="/logout" class="logout-btn">Logout</a>
+
+<div th:replace="~{fragments/header :: header('home')}"></div>
+
+<main class="container">
+    <!-- Welcome banner -->
+    <section class="hero">
+        <p class="eyebrow">A place to learn and share</p>
+        <h1>Welcome to BIT Wiki,
+            <span th:if="${session.loginUser != null}" th:text="${session.loginUser}">Guest</span>
+            <span th:unless="${session.loginUser != null}">Guest</span>
+        </h1>
+        <p>Explore practical guides, ideas, and notes from the community.</p>
+        <a class="btn" th:href="@{/articles}">Browse all articles</a>
+    </section>
+
+    <!-- Recent articles with a short preview and a Read more link -->
+    <h2 class="section-title">Recent articles</h2>
+    <div class="card-grid">
+        <div class="card" th:each="article : ${articles}">
+            <span class="badge" th:text="${article.category != null} ? ${article.category.name} : 'Uncategorised'">Category</span>
+            <h3 th:text="${article.title}">Article title</h3>
+            <p th:text="${#strings.abbreviate(article.content, 150)}">Article preview...</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more →</a>
+        </div>
     </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
 </body>
 </html>

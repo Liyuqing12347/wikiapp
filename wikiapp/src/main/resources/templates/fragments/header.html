@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Header fragment</title>
+</head>
+<body>
+
+<!--
+    Shared navigation bar fragment.
+    Usage: <div th:replace="~{fragments/header :: header('home')}"></div>
+    Admin-only links are shown only when the session role is ADMIN.
+-->
+<header th:fragment="header(active)">
+    <nav class="navbar">
+        <a class="brand" th:href="@{/home}">
+            <img class="brand-logo" th:src="@{/images/logo.svg}" alt="Wiki logo">
+            <span>BIT Wiki</span>
+        </a>
+
+        <div class="nav-links">
+            <a th:href="@{/home}" th:classappend="${active == 'home'} ? 'active' : ''">Home</a>
+            <a th:href="@{/articles}" th:classappend="${active == 'articles'} ? 'active' : ''">Articles</a>
+            <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'active' : ''">Categories</a>
+            <th:block th:if="${session.loginRole == 'ADMIN'}">
+                <a th:href="@{/admin}" th:classappend="${active == 'admin'} ? 'active' : ''">Admin</a>
+                <a th:href="@{/admin/users}">Users</a>
+                <a th:href="@{/admin/register}">Add Admin</a>
+            </th:block>
+        </div>
+
+        <div class="nav-right">
+            <th:block th:if="${session.loginUser != null}">
+                <span class="nav-user" th:text="${session.loginUser}">User</span>
+                <a class="btn-logout" th:href="@{/logout}">Log out</a>
+            </th:block>
+            <th:block th:unless="${session.loginUser != null}">
+                <a th:href="@{/login}">Sign in</a>
+                <a th:href="@{/register}">Register</a>
+            </th:block>
+        </div>
+    </nav>
+</header>
+
+</body>
+</html>
