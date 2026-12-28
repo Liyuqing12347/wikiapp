@@ -8,8 +8,9 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
  * Interceptor that protects every /admin/** route.
- * If there is no logged-in user in the session, the request is redirected
- * to the login page instead of reaching the admin controller.
+ * A visitor who is not logged in is sent to the login page. A logged-in
+ * reader without the ADMIN role is sent back to the public home page, so the
+ * admin console stays administrator-only even if the URL is typed by hand.
  */
 @Component
 public class AdminAuthInterceptor implements HandlerInterceptor {
@@ -22,6 +23,11 @@ public class AdminAuthInterceptor implements HandlerInterceptor {
         Object loginUser = session.getAttribute("loginUser");
         if (loginUser == null) {
             response.sendRedirect(request.getContextPath() + "/login");
+            return false;
+        }
+        Object role = session.getAttribute("loginRole");
+        if (!"ADMIN".equals(role)) {
+            response.sendRedirect(request.getContextPath() + "/home");
             return false;
         }
         return true;

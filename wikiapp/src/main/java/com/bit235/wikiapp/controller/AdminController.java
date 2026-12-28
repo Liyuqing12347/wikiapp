@@ -2,6 +2,7 @@ package com.bit235.wikiapp.controller;
 
 import com.bit235.wikiapp.model.Admin;
 import com.bit235.wikiapp.model.Article;
+import com.bit235.wikiapp.model.Category;
 import com.bit235.wikiapp.service.ArticleService;
 import com.bit235.wikiapp.service.AuthService;
 import com.bit235.wikiapp.service.CategoryService;
@@ -13,6 +14,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -144,6 +148,46 @@ public class AdminController {
         } catch (RuntimeException e) {
             model.addAttribute("error", e.getMessage());
             return "admin/category-form";
+        }
+    }
+
+    /** Delete-categories page: lists every category with a Delete button. */
+    @GetMapping("/categories/delete")
+    public String deleteCategoriesPage(Model model) {
+        List<Category> categories = categoryService.listAll();
+        Map<Long, Integer> articleCounts = new LinkedHashMap<>();
+        for (Category category : categories) {
+            articleCounts.put(category.getId(), categoryService.countArticles(category.getId()));
+        }
+        model.addAttribute("categories", categories);
+        model.addAttribute("articleCounts", articleCounts);
+        return "admin/categories-delete";
+    }
+
+    /** Confirmation page before a category is removed. */
+    @GetMapping("/categories/{id}/delete")
+    public String confirmDeleteCategory(@PathVariable Long id, Model model) {
+        Optional<Category> category = categoryService.getById(id);
+        if (category.isEmpty()) {
+            return "redirect:/admin/categories/delete";
+        }
+        model.addAttribute("category", category.get());
+        model.addAttribute("articleCount", categoryService.countArticles(id));
+        return "admin/category-delete-confirm";
+    }
+
+    /** Perform the category deletion after confirmation. */
+    @PostMapping("/categories/{id}/delete")
+    public String deleteCategory(@PathVariable Long id, Model model) {
+        try {
+            categoryService.deleteById(id);
+            return "redirect:/admin/categories/delete";
+        } catch (IllegalStateException e) {
+            Optional<Category> category = categoryService.getById(id);
+            model.addAttribute("category", category.orElse(null));
+            model.addAttribute("articleCount", categoryService.countArticles(id));
+            model.addAttribute("error", e.getMessage());
+            return "admin/category-delete-confirm";
         }
     }
 

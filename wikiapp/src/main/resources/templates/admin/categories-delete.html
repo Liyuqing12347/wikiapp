@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT Wiki - Delete Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('admin')}"></div>
+
+<main class="container">
+    <a class="back-link" th:href="@{/admin}">← Back to Admin</a>
+
+    <section class="hero">
+        <p class="eyebrow">Admin console</p>
+        <h1>Delete categories</h1>
+        <p>Remove categories that are no longer needed. A category can only be
+            deleted once it holds no articles.</p>
+    </section>
+
+    <div class="article-list">
+        <div class="article-row" th:each="category : ${categories}">
+            <div class="row-top">
+                <div>
+                    <span class="badge" th:text="${category.name}">Category</span>
+                    <h3 th:text="${category.name}">Category name</h3>
+                    <p>Articles in this category: <span th:text="${articleCounts[category.id]} ?: 0">0</span></p>
+                </div>
+                <a class="btn btn-danger" th:href="@{/admin/categories/{id}/delete(id=${category.id})}">Delete</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
